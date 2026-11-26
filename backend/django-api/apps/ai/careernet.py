@@ -10,10 +10,12 @@ import torch.nn as nn
 class CareerNet(nn.Module):
     def __init__(self, n_static, n_labs, n_metrics, n_classes, d=64, heads=4, layers=2, dropout=0.2):
         super().__init__()
+        #1ere reseau 
         self.static_net = nn.Sequential(
             nn.Linear(n_static, 128), nn.GELU(), nn.Dropout(dropout),
             nn.Linear(128, d), nn.GELU(),
         )
+        #2eme reseau 
         self.lab_proj = nn.Linear(n_metrics, d)
         self.lab_emb = nn.Embedding(n_labs, d)
         self.cls = nn.Parameter(torch.zeros(1, 1, d))
